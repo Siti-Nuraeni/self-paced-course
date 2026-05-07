@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remote Ready | Career Shift to Remote Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f9fb;
+    --light-gray: #f0f2f5;
+    --border: #e2e6ea;
+    --text-muted: #8a95a3;
+    --text-body: #374151;
+    --text-dark: #111827;
+    --slate-blue: #3b5bdb;
+    --slate-blue-light: #e8ecfd;
+    --slate-blue-hover: #2f4ac0;
+    --teal: #0f9d9d;
+    --teal-light: #e0f5f5;
+    --amber: #f59e0b;
+    --amber-light: #fef3c7;
+    --rose: #f43f5e;
+    --rose-light: #ffe4e8;
+    --green: #10b981;
+    --green-light: #d1fae5;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
+    --shadow-md: 0 4px 16px rgba(0,0,0,.09);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,.12);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-body);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── SIDEBAR NAV ─────────────────────────────── */
+  #sidebar {
+    position: fixed; left: 0; top: 0; height: 100vh; width: 260px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    z-index: 100;
+    transform: translateX(0);
+    transition: transform .3s ease;
+  }
+  .sidebar-logo {
+    padding: 24px 20px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo .logo-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--slate-blue);
+  }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--slate-blue); }
+  .sidebar-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--text-dark); margin-top: 6px; }
+  .progress-wrap { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+  .progress-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-bar { height: 4px; background: var(--light-gray); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--slate-blue), var(--teal)); border-radius: 99px; transition: width .5s ease; }
+  .nav-list { flex: 1; overflow-y: auto; padding: 12px 0; }
+  .nav-section { padding: 10px 20px 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 20px; cursor: pointer;
+    font-size: 13.5px; font-weight: 500; color: var(--text-body);
+    transition: all .15s; border-left: 3px solid transparent;
+    position: relative;
+  }
+  .nav-item:hover { background: var(--slate-blue-light); color: var(--slate-blue); }
+  .nav-item.active { background: var(--slate-blue-light); color: var(--slate-blue); border-left-color: var(--slate-blue); font-weight: 600; }
+  .nav-item.completed .nav-icon { background: var(--green); color: white; }
+  .nav-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--light-gray); display: grid; place-items: center;
+    font-size: 10px; flex-shrink: 0; transition: all .15s;
+  }
+  .nav-item.active .nav-icon { background: var(--slate-blue); color: white; }
+  .nav-lock { margin-left: auto; font-size: 11px; color: var(--text-muted); }
+  .sidebar-footer { padding: 16px 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+
+  /* ─── MAIN CONTENT ────────────────────────────── */
+  #main {
+    margin-left: 260px;
+    min-height: 100vh;
+    transition: margin .3s ease;
+  }
+
+  /* ─── TOP BAR ─────────────────────────────────── */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 60px;
+  }
+  .topbar-breadcrumb { font-size: 13px; color: var(--text-muted); }
+  .topbar-breadcrumb strong { color: var(--text-dark); font-weight: 600; }
+  .topbar-actions { display: flex; align-items: center; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 18px; border-radius: 8px; font-family: inherit;
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    transition: all .15s; border: none; text-decoration: none;
+  }
+  .btn-primary { background: var(--slate-blue); color: white; }
+  .btn-primary:hover { background: var(--slate-blue-hover); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(59,91,219,.3); }
+  .btn-ghost { background: transparent; color: var(--text-body); border: 1.5px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--slate-blue); color: var(--slate-blue); background: var(--slate-blue-light); }
+  .btn-lg { padding: 14px 28px; font-size: 15px; border-radius: 10px; }
+  .burger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+
+  /* ─── SECTIONS / SCREENS ─────────────────────── */
+  .screen { display: none; padding: 40px; max-width: 860px; margin: 0 auto; animation: fadeUp .4s ease both; }
+  .screen.active { display: block; }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: none; } }
+
+  /* ─── HERO SCREEN ─────────────────────────────── */
+  .hero-screen { max-width: 100% !important; padding: 0 !important; }
+  .hero-inner {
+    padding: 60px 40px 50px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b5bdb 50%, #0f9d9d 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero-inner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+    color: white; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 99px; margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+  }
+  .hero-tag .pulse { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.12;
+    color: white;
+    max-width: 700px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .hero-title em { font-style: italic; opacity: .85; }
+  .hero-subtitle { font-size: 17px; color: rgba(255,255,255,.8); max-width: 580px; margin-bottom: 32px; font-weight: 400; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 36px; }
+  .hero-stat { text-align: center; }
+  .hero-stat-n { font-family: 'DM Serif Display', serif; font-size: 32px; color: white; line-height: 1; }
+  .hero-stat-l { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,.6); margin-top: 2px; }
+  .hero-stat-divider { width: 1px; background: rgba(255,255,255,.2); align-self: stretch; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-white { background: white; color: var(--slate-blue); font-weight: 700; }
+  .btn-white:hover { background: var(--off-white); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  .btn-outline-white { background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.35); color: white; }
+  .btn-outline-white:hover { background: rgba(255,255,255,.2); }
+  .hero-badges { padding: 24px 40px; background: white; display: flex; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--light-gray); border-radius: 99px;
+    padding: 6px 14px; font-size: 12.5px; font-weight: 500; color: var(--text-body);
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  /* ─── MODULE CARDS ────────────────────────────── */
+  .section-header { margin-bottom: 28px; }
+  .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--slate-blue); margin-bottom: 6px; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--text-dark); }
+  .section-desc { font-size: 15px; color: var(--text-muted); margin-top: 6px; }
+  .modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .module-card {
+    background: white; border-radius: var(--radius); border: 1.5px solid var(--border);
+    padding: 20px; cursor: pointer;
+    transition: all .2s; position: relative; overflow: hidden;
+  }
+  .module-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .module-card.c1::before { background: linear-gradient(90deg, var(--slate-blue), #818cf8); }
+  .module-card.c2::before { background: linear-gradient(90deg, var(--teal), #34d399); }
+  .module-card.c3::before { background: linear-gradient(90deg, var(--amber), #fbbf24); }
+  .module-card.c4::before { background: linear-gradient(90deg, var(--rose), #fb7185); }
+  .module-card.c5::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+  .module-card.c6::before { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+  .module-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: transparent; }
+  .mc-icon { font-size: 24px; margin-bottom: 10px; }
+  .mc-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .mc-title { font-weight: 700; font-size: 15px; color: var(--text-dark); margin-bottom: 6px; }
+  .mc-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .mc-meta { display: flex; gap: 8px; margin-top: 12px; }
+  .mc-tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: var(--light-gray); color: var(--text-muted); }
+  .mc-tag.locked { color: var(--text-muted); }
+  .mc-arrow { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--border); transition: all .2s; }
+  .module-card:hover .mc-arrow { color: var(--slate-blue); transform: translateY(-50%) translateX(3px); }
+
+  /* ─── LESSON CONTENT ──────────────────────────── */
+  .lesson-header { margin-bottom: 32px; }
+  .lesson-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--slate-blue); margin-bottom: 10px; }
+  .lesson-title { font-family: 'DM Serif Display', serif; font-size: 34px; color: var(--text-dark); line-height: 1.2; margin-bottom: 12px; }
+  .lesson-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--text-muted); }
+  .lesson-meta span { display: flex; align-items: center; gap: 4px; }
+
+  /* Info Box */
+  .info-box {
+    border-radius: var(--radius); padding: 20px 22px; margin: 24px 0;
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .info-box.blue { background: var(--slate-blue-light); border-left: 4px solid var(--slate-blue); }
+  .info-box.teal { background: var(--teal-light); border-left: 4px solid var(--teal); }
+  .info-box.amber { background: var(--amber-light); border-left: 4px solid var(--amber); }
+  .info-box.green { background: var(--green-light); border-left: 4px solid var(--green); }
+  .info-box-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .info-box-body p { font-size: 14.5px; color: var(--text-body); }
+  .info-box-body strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--text-dark); }
+
+  /* Stats Row */
+  .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 28px 0; }
+  .stat-card { background: white; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+  .stat-card .stat-n { font-family: 'DM Serif Display', serif; font-size: 36px; color: var(--slate-blue); line-height: 1; }
+  .stat-card .stat-l { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+  /* Checklist */
+  .checklist { list-style: none; margin: 20px 0; }
+  .checklist li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 14px; border-radius: var(--radius-sm);
+    font-size: 14.5px; cursor: pointer;
+    transition: background .15s; border: 1.5px solid transparent; margin-bottom: 6px;
+    background: white;
+  }
+  .checklist li:hover { background: var(--slate-blue-light); border-color: #c7d2fe; }
+  .checklist li.checked { background: var(--green-light); border-color: #6ee7b7; }
+  .checklist li .check-box {
+    width: 20px; height: 20px; border-radius: 50%;
+    border: 2px solid var(--border); display: grid; place-items: center;
+    flex-shrink: 0; transition: all .2s; font-size: 11px;
+  }
+  .checklist li.checked .check-box { background: var(--green); border-color: var(--green); color: white; }
+  .checklist li .check-text { flex: 1; }
+  .checklist li .check-sub { font-size: 12px; color: var(--text-muted); display: block; margin-top: 1px; }
+
+  /* Tabs */
+  .tabs-wrap { margin: 24px 0; }
+  .tabs-nav { display: flex; gap: 4px; background: var(--light-gray); padding: 4px; border-radius: var(--radius-sm); margin-bottom: 0; }
+  .tab-btn {
+    flex: 1; padding: 9px; border-radius: 6px; border: none; background: transparent;
+    font-family: inherit; font-size: 13.5px; font-weight: 500; color: var(--text-muted);
+    cursor: pointer; transition: all .15s;
+  }
+  .tab-btn.active { background: white; color: var(--text-dark); font-weight: 600; box-shadow: var(--shadow-sm); }
+  .tab-panel { display: none; padding: 20px; background: white; border: 1.5px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); }
+  .tab-panel.active { display: block; }
+
+  /* Flip Cards */
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 24px 0; }
+  .flip-card { height: 140px; perspective: 1000px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .5s; }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+    border-radius: var(--radius); display: flex; flex-direction: column; justify-content: center;
+    align-items: center; padding: 16px; text-align: center;
+  }
+  .flip-front { background: white; border: 1.5px solid var(--border); }
+  .flip-back { background: var(--slate-blue); color: white; transform: rotateY(180deg); }
+  .flip-front .fi { font-size: 28px; margin-bottom: 8px; }
+  .flip-front .ft { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+  .flip-front .fh { font-size: 10px; color: var(--text-muted); margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+  .flip-back .fb { font-size: 13px; line-height: 1.5; }
+
+  /* Quiz */
+  .quiz-wrap { margin: 28px 0; }
+  .quiz-q { font-size: 16px; font-weight: 600; color: var(--text-dark); margin-bottom: 16px; }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    display: flex; align-items: center; gap: 12px; padding: 13px 16px;
+    border: 2px solid var(--border); border-radius: var(--radius-sm);
+    cursor: pointer; transition: all .15s; font-size: 14.5px; background: white;
+  }
+  .quiz-opt:hover:not(.answered) { border-color: var(--slate-blue); background: var(--slate-blue-light); }
+  .quiz-opt.correct { border-color: var(--green); background: var(--green-light); }
+  .quiz-opt.wrong { border-color: var(--rose); background: var(--rose-light); }
+  .quiz-opt .q-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; display: grid; place-items: center; }
+  .quiz-opt.correct .q-radio { border-color: var(--green); background: var(--green); }
+  .quiz-opt.wrong .q-radio { border-color: var(--rose); background: var(--rose); }
+  .quiz-feedback { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius-sm); font-size: 14px; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: var(--green-light); color: #065f46; }
+  .quiz-feedback.bad { background: var(--rose-light); color: #9f1239; }
+  .quiz-score { text-align: center; padding: 30px; background: white; border-radius: var(--radius); border: 1.5px solid var(--border); display: none; }
+  .quiz-score.show { display: block; }
+  .quiz-score .qs-num { font-family: 'DM Serif Display', serif; font-size: 56px; color: var(--slate-blue); }
+  .quiz-score .qs-label { font-size: 16px; color: var(--text-muted); }
+
+  /* Scenario */
+  .scenario-box { background: white; border-radius: var(--radius-lg); border: 1.5px solid var(--border); overflow: hidden; margin: 24px 0; box-shadow: var(--shadow-sm); }
+  .scenario-header { background: linear-gradient(135deg, #1e3a8a, var(--slate-blue)); padding: 20px 24px; color: white; }
+  .scenario-header h3 { font-family: 'DM Serif Display', serif; font-size: 20px; }
+  .scenario-header p { font-size: 13px; opacity: .75; margin-top: 4px; }
+  .scenario-body { padding: 24px; }
+  .scenario-msg {
+    display: flex; gap: 12px; margin-bottom: 16px; animation: fadeUp .3s ease;
+  }
+  .scenario-avatar {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 16px;
+    background: var(--slate-blue-light);
+  }
+  .scenario-bubble { background: var(--light-gray); padding: 12px 14px; border-radius: 4px 12px 12px 12px; font-size: 14px; max-width: 480px; }
+  .scenario-bubble.user-bubble { background: var(--slate-blue); color: white; border-radius: 12px 4px 12px 12px; margin-left: auto; }
+  .scenario-choices { display: flex; flex-direction: column; gap: 8px; }
+  .sc-choice {
+    padding: 11px 15px; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    cursor: pointer; font-size: 13.5px; transition: all .15s; background: white; text-align: left;
+  }
+  .sc-choice:hover { border-color: var(--slate-blue); background: var(--slate-blue-light); color: var(--slate-blue); }
+  .sc-choice.chosen.good { border-color: var(--green); background: var(--green-light); }
+  .sc-choice.chosen.bad { border-color: var(--rose); background: var(--rose-light); }
+
+  /* Drag drop tool list */
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; margin: 20px 0; }
+  .tool-card {
+    background: white; border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 16px; text-align: center; cursor: pointer; transition: all .2s;
+  }
+  .tool-card:hover { border-color: var(--slate-blue); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  .tool-card.selected { border-color: var(--slate-blue); background: var(--slate-blue-light); }
+  .tc-icon { font-size: 28px; margin-bottom: 8px; }
+  .tc-name { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+  .tc-cat { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Accordion */
+  .accordion { margin: 20px 0; }
+  .acc-item { border: 1.5px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 8px; overflow: hidden; background: white; }
+  .acc-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; cursor: pointer; font-size: 14.5px; font-weight: 600; color: var(--text-dark);
+    transition: background .15s;
+  }
+  .acc-header:hover { background: var(--light-gray); }
+  .acc-arrow { font-size: 12px; transition: transform .25s; }
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height .3s ease; padding: 0 16px; font-size: 14px; color: var(--text-body); }
+  .acc-item.open .acc-body { max-height: 400px; padding: 0 16px 16px; }
+
+  /* Timeline */
+  .timeline { margin: 24px 0; }
+  .tl-item { display: flex; gap: 16px; margin-bottom: 0; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; }
+  .tl-dot { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; flex-shrink: 0; color: white; }
+  .tl-line { flex: 1; width: 2px; background: var(--border); margin: 4px 0; }
+  .tl-content { padding: 0 0 24px; flex: 1; }
+  .tl-week { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+  .tl-title { font-size: 16px; font-weight: 700; color: var(--text-dark); margin: 2px 0 6px; }
+  .tl-body { font-size: 13.5px; color: var(--text-body); }
+
+  /* Completion */
+  .completion-screen { text-align: center; }
+  .trophy { font-size: 72px; margin-bottom: 16px; animation: bounce .8s ease; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 40%{transform:translateY(-20px)} 60%{transform:translateY(-10px)} }
+  .completion-title { font-family: 'DM Serif Display', serif; font-size: 42px; color: var(--text-dark); margin-bottom: 12px; }
+  .completion-subtitle { font-size: 17px; color: var(--text-muted); max-width: 480px; margin: 0 auto 32px; }
+  .cert-card {
+    max-width: 520px; margin: 0 auto 32px;
+    background: linear-gradient(135deg, #1e3a8a, #3b5bdb);
+    border-radius: var(--radius-lg); padding: 40px; color: white; position: relative; overflow: hidden;
+  }
+  .cert-card::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(255,255,255,.07);
+  }
+  .cert-card::after {
+    content: ''; position: absolute; bottom: -20px; left: -20px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(255,255,255,.05);
+  }
+  .cert-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .6; margin-bottom: 8px; }
+  .cert-title { font-family: 'DM Serif Display', serif; font-size: 26px; margin-bottom: 6px; }
+  .cert-sub { font-size: 13px; opacity: .7; margin-bottom: 20px; }
+  .cert-line { height: 1px; background: rgba(255,255,255,.2); margin: 16px 0; }
+  .cert-name { font-size: 22px; font-weight: 700; border-bottom: 1.5px solid rgba(255,255,255,.3); padding-bottom: 8px; display: inline-block; min-width: 200px; }
+  .cert-date { font-size: 12px; opacity: .6; margin-top: 6px; }
+
+  /* Prose */
+  .prose p { font-size: 15px; margin-bottom: 14px; color: var(--text-body); }
+  .prose h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text-dark); margin: 24px 0 10px; }
+  .prose ul { padding-left: 20px; margin-bottom: 14px; }
+  .prose ul li { font-size: 15px; margin-bottom: 6px; }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+  /* Next/Back nav */
+  .lesson-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    .screen { padding: 24px 20px; }
+    .hero-inner { padding: 40px 20px; }
+    .hero-badges { padding: 16px 20px; }
+    .topbar { padding: 0 20px; }
+    .burger { display: block; }
+    #sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 99; }
+    #sidebar-overlay.open { display: block; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .modules-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sidebar Overlay (mobile) -->
+<div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══════════════════════════════════ -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge"><div class="logo-dot"></div> Remote Ready</div>
+    <div class="sidebar-title">Career Shift Course</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Your Progress</span><span id="progress-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+  <div class="nav-list">
+    <div class="nav-section">Welcome</div>
+    <div class="nav-item active" onclick="goScreen('home')" data-screen="home">
+      <div class="nav-icon">🏠</div> Course Overview
+    </div>
+
+    <div class="nav-section">Module 1 · Mindset</div>
+    <div class="nav-item" onclick="goScreen('m1l1')" data-screen="m1l1">
+      <div class="nav-icon">🧠</div> The Remote Mindset Shift
+    </div>
+    <div class="nav-item" onclick="goScreen('m1l2')" data-screen="m1l2">
+      <div class="nav-icon">🚧</div> Common Barriers & Fears
+    </div>
+
+    <div class="nav-section">Module 2 · Home Office</div>
+    <div class="nav-item" onclick="goScreen('m2l1')" data-screen="m2l1">
+      <div class="nav-icon">🖥️</div> Setting Up Your Workspace
+    </div>
+    <div class="nav-item" onclick="goScreen('m2l2')" data-screen="m2l2">
+      <div class="nav-icon">🛠️</div> Essential Tools Stack
+    </div>
+
+    <div class="nav-section">Module 3 · Productivity</div>
+    <div class="nav-item" onclick="goScreen('m3l1')" data-screen="m3l1">
+      <div class="nav-icon">⏰</div> Structuring Your Day
+    </div>
+    <div class="nav-item" onclick="goScreen('m3l2')" data-screen="m3l2">
+      <div class="nav-icon">📊</div> Managing Output, Not Hours
+    </div>
+
+    <div class="nav-section">Module 4 · Communication</div>
+    <div class="nav-item" onclick="goScreen('m4l1')" data-screen="m4l1">
+      <div class="nav-icon">💬</div> Async vs Sync Communication
+    </div>
+    <div class="nav-item" onclick="goScreen('m4l2')" data-screen="m4l2">
+      <div class="nav-icon">🤝</div> Building Remote Relationships
+    </div>
+
+    <div class="nav-section">Module 5 · Career & Income</div>
+    <div class="nav-item" onclick="goScreen('m5l1')" data-screen="m5l1">
+      <div class="nav-icon">💼</div> Finding Remote Opportunities
+    </div>
+    <div class="nav-item" onclick="goScreen('m5l2')" data-screen="m5l2">
+      <div class="nav-icon">💰</div> Negotiating & Growing Remotely
+    </div>
+
+    <div class="nav-section">Finish</div>
+    <div class="nav-item" onclick="goScreen('quiz')" data-screen="quiz">
+      <div class="nav-icon">✅</div> Final Assessment
+    </div>
+    <div class="nav-item" onclick="goScreen('complete')" data-screen="complete">
+      <div class="nav-icon">🏆</div> Completion & Certificate
+    </div>
+  </div>
+  <div class="sidebar-footer">© 2025 Remote Ready · v2.0</div>
+</nav>
+
+<!-- ═══ MAIN ═══════════════════════════════════════ -->
+<div id="main">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="burger" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-breadcrumb" id="breadcrumb"><strong>Course Overview</strong></div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" onclick="prevScreen()">← Back</button>
+      <button class="btn btn-primary" onclick="nextScreen()">Next →</button>
+    </div>
+  </div>
+
+  <!-- ══ HOME ══════════════════════════════════════ -->
+  <div id="screen-home" class="screen hero-screen active">
+    <div class="hero-inner">
+      <div class="hero-tag"><div class="pulse"></div> New Course — 2025 Edition</div>
+      <h1 class="hero-title">Work From Anywhere.<br><em>Thrive Everywhere.</em></h1>
+      <p class="hero-subtitle">The definitive career transition program for professionals ready to break free from the office — and build a remote career that pays better, feels better, and fits your life.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-n">6</div><div class="hero-stat-l">Modules</div></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><div class="hero-stat-n">12</div><div class="hero-stat-l">Lessons</div></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><div class="hero-stat-n">3h</div><div class="hero-stat-l">Est. Time</div></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><div class="hero-stat-n">4.9★</div><div class="hero-stat-l">Rating</div></div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-white btn-lg" onclick="goScreen('m1l1')">🚀 Start Learning</button>
+        <button class="btn btn-outline-white btn-lg">▶ Watch Preview</button>
+      </div>
+    </div>
+    <div class="hero-badges">
+      <span class="badge"><span class="dot" style="background:var(--green)"></span> Beginner Friendly</span>
+      <span class="badge"><span class="dot" style="background:var(--slate-blue)"></span> Interactive Lessons</span>
+      <span class="badge"><span class="dot" style="background:var(--amber)"></span> Real Scenarios</span>
+      <span class="badge"><span class="dot" style="background:var(--rose)"></span> Certificate Included</span>
+      <span class="badge"><span class="dot" style="background:var(--teal)"></span> Mobile Friendly</span>
+    </div>
+
+    <div style="padding:40px">
+      <div class="section-header">
+        <div class="section-label">What You'll Learn</div>
+        <div class="section-title">Six Modules. One Transformation.</div>
+        <div class="section-desc">Each module is laser-focused on one pillar of remote work success.</div>
+      </div>
+      <div class="modules-grid">
+        <div class="module-card c1" onclick="goScreen('m1l1')">
+          <div class="mc-icon">🧠</div>
+          <div class="mc-num">Module 01</div>
+          <div class="mc-title">Remote Mindset</div>
+          <div class="mc-desc">Rewire how you think about work, time, and productivity.</div>
+          <div class="mc-meta"><span class="mc-tag">2 lessons</span><span class="mc-tag">~25 min</span></div>
+          <div class="mc-arrow">›</div>
+        </div>
+        <div class="module-card c2" onclick="goScreen('m2l1')">
+          <div class="mc-icon">🏠</div>
+          <div class="mc-num">Module 02</div>
+          <div class="mc-title">Your Home Office</div>
+          <div class="mc-desc">Build a professional workspace without breaking the bank.</div>
+          <div class="mc-meta"><span class="mc-tag">2 lessons</span><span class="mc-tag">~30 min</span></div>
+          <div class="mc-arrow">›</div>
+        </div>
+        <div class="module-card c3" onclick="goScreen('m3l1')">
+          <div class="mc-icon">⚡</div>
+          <div class="mc-num">Module 03</div>
+          <div class="mc-title">Peak Productivity</div>
+          <div class="mc-desc">Own your schedule and deliver results that speak for themselves.</div>
+          <div class="mc-meta"><span class="mc-tag">2 lessons</span><span class="mc-tag">~30 min</span></div>
+          <div class="mc-arrow">›</div>
+        </div>
+        <div class="module-card c4" onclick="goScreen('m4l1')">
+          <div class="mc-icon">💬</div>
+          <div class="mc-num">Module 04</div>
+          <div class="mc-title">Remote Communication</div>
+          <div class="mc-desc">Communicate clearly, build trust, and stay visible — all async.</div>
+          <div class="mc-meta"><span class="mc-tag">2 lessons</span><span class="mc-tag">~25 min</span></div>
+          <div class="mc-arrow">›</div>
+        </div>
+        <div class="module-card c5" onclick="goScreen('m5l1')">
+          <div class="mc-icon">🌍</div>
+          <div class="mc-num">Module 05</div>
+          <div class="mc-title">Career & Income</div>
+          <div class="mc-desc">Land remote jobs, negotiate salaries, and grow your career.</div>
+          <div class="mc-meta"><span class="mc-tag">2 lessons</span><span class="mc-tag">~30 min</span></div>
+          <div class="mc-arrow">›</div>
+        </div>
+        <div class="module-card c6" onclick="goScreen('quiz')">
+          <div class="mc-icon">🏆</div>
+          <div class="mc-num">Final</div>
+          <div class="mc-title">Assessment + Certificate</div>
+          <div class="mc-desc">Test your knowledge and earn your Remote Ready certification.</div>
+          <div class="mc-meta"><span class="mc-tag">Quiz</span><span class="mc-tag">~15 min</span></div>
+          <div class="mc-arrow">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 1 LESSON 1 ══════════════════════════ -->
+  <div id="screen-m1l1" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">🧠 Module 1 · Lesson 1</div>
+      <h1 class="lesson-title">The Remote Mindset Shift</h1>
+      <div class="lesson-meta">
+        <span>⏱ 12 min</span><span>📖 Reading + Interactive</span><span>🎯 Foundational</span>
+      </div>
+    </div>
+
+    <div class="info-box blue">
+      <div class="info-box-icon">💡</div>
+      <div class="info-box-body"><strong>Key Insight</strong><p>Remote work isn't just a location change — it's a complete reconfiguration of how you relate to work, time, output, and trust.</p></div>
+    </div>
+
+    <div class="prose">
+      <p>Most professionals who struggle with remote work don't fail because of bad Wi-Fi or noisy homes. They fail because they carry <strong>office-era habits</strong> into a remote environment where those habits don't work.</p>
+      <p>The biggest shift: moving from <em>presence-based</em> thinking ("I'm at my desk, so I'm working") to <em>output-based</em> thinking ("I delivered X result — that's what counts").</p>
+      <h3>The 3 Core Mindset Shifts</h3>
+    </div>
+
+    <!-- Flip Cards -->
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="fi">⏰</div><div class="ft">From: Time-based</div><div class="fh">Tap to flip</div></div>
+          <div class="flip-back"><div class="fb">Stop measuring "hours worked." Start measuring value created and results delivered.</div></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="fi">🏢</div><div class="ft">From: Location-dependent</div><div class="fh">Tap to flip</div></div>
+          <div class="flip-back"><div class="fb">Your best thinking doesn't happen at a desk. It happens wherever you create the right conditions.</div></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="fi">👀</div><div class="ft">From: Visibility-driven</div><div class="fh">Tap to flip</div></div>
+          <div class="flip-back"><div class="fb">Being "seen" at work means documenting your work well, not being on camera all day.</div></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="fi">🔒</div><div class="ft">From: Manager-monitored</div><div class="fh">Tap to flip</div></div>
+          <div class="flip-back"><div class="fb">Remote pros are self-directed. You own your schedule, your deadlines, and your accountability.</div></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:-8px">👆 Tap each card to reveal the shift</p>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-n">58%</div><div class="stat-l">of remote workers report higher productivity at home</div></div>
+      <div class="stat-card"><div class="stat-n">77%</div><div class="stat-l">say remote work improved their work-life balance</div></div>
+      <div class="stat-card"><div class="stat-n">35%</div><div class="stat-l">average salary increase when switching to global remote roles</div></div>
+    </div>
+
+    <div class="divider"></div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text-dark);margin-bottom:14px">Self-Check: Are You Mentally Ready?</h3>
+    <ul class="checklist" id="readiness-list">
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">I can stay focused without a manager physically nearby<span class="check-sub">Self-discipline is a learnable skill</span></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">I communicate proactively — not just when asked<span class="check-sub">Remote pros over-communicate by default</span></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">I can separate "work time" from "home time"<span class="check-sub">Boundaries prevent burnout</span></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">I'm comfortable learning new digital tools<span class="check-sub">Tool fluency = remote work currency</span></div></li>
+      <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">I take ownership of my results, not just my effort<span class="check-sub">Output thinking is the foundation</span></div></li>
+    </ul>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('home')">← Overview</button>
+      <button class="btn btn-primary" onclick="goScreen('m1l2')">Next Lesson →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 1 LESSON 2 ══════════════════════════ -->
+  <div id="screen-m1l2" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">🧠 Module 1 · Lesson 2</div>
+      <h1 class="lesson-title">Common Barriers & How to Beat Them</h1>
+      <div class="lesson-meta"><span>⏱ 10 min</span><span>📖 Interactive Scenarios</span></div>
+    </div>
+
+    <div class="prose">
+      <p>Every professional making the shift hits predictable roadblocks. The difference between those who succeed and those who don't isn't talent — it's knowing these barriers exist <em>before</em> they hit.</p>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>😟 "I can't focus at home — there are too many distractions"</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p><strong>The fix:</strong> Create a <em>work trigger routine</em> — a 10-minute ritual (coffee, walk, specific playlist) that signals "work mode" to your brain. Designate one physical space as your work zone. Distractions are a <em>design problem</em>, not a discipline problem.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>👻 "I feel isolated and disconnected from my team"</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p><strong>The fix:</strong> Intentional connection replaces accidental connection. Schedule virtual coffees, participate in non-work Slack channels, and create "watercooler" moments. Loneliness is a <em>systems problem</em> — fix the system.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>📉 "I'm worried about career stagnation if I'm not visible"</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p><strong>The fix:</strong> Visibility in remote work = documentation + sharing wins. Write weekly updates, present in all-hands, contribute to shared wikis. Make your work <em>findable and visible</em> by default.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>😩 "I overwork because I can't 'leave' the office"</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p><strong>The fix:</strong> Create a hard stop ritual. Close your laptop at the same time each day. Use a separate browser profile for work. The goal isn't to work fewer hours — it's to work <em>intentional</em> hours.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>🌐 "My family/culture doesn't take remote work seriously"</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p><strong>The fix:</strong> Results are the universal language. When you earn more, deliver more, and grow more, perception changes. Meanwhile, set clear household expectations: "When my door is closed / headphones are on, I'm in a meeting."</p></div>
+      </div>
+    </div>
+
+    <!-- Mini Scenario -->
+    <div class="scenario-box" id="scenario1">
+      <div class="scenario-header">
+        <h3>🎭 Quick Scenario</h3>
+        <p>It's 10am. You've been "working" for 2 hours but keep checking your phone. What's the best response?</p>
+      </div>
+      <div class="scenario-body" id="sc1-body">
+        <div class="scenario-choices">
+          <button class="sc-choice" onclick="pickScenario(this,'sc1','bad','⚠️ That just delays the problem — guilt about procrastination creates more distraction.')">Push through and force myself to focus harder</button>
+          <button class="sc-choice" onclick="pickScenario(this,'sc1','good','✅ Smart! A short deliberate reset is more effective than forcing focus. This is the Remote Pro move.')">Take a 10-min deliberate break, then restart with a specific task goal</button>
+          <button class="sc-choice" onclick="pickScenario(this,'sc1','bad','⚠️ This helps short-term but trains you to need external accountability rather than building self-management.')">Message your manager to stay accountable</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m1l1')">← Back</button>
+      <button class="btn btn-primary" onclick="goScreen('m2l1')">Module 2 →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 2 LESSON 1 ══════════════════════════ -->
+  <div id="screen-m2l1" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">🏠 Module 2 · Lesson 1</div>
+      <h1 class="lesson-title">Setting Up Your Home Workspace</h1>
+      <div class="lesson-meta"><span>⏱ 14 min</span><span>📖 Practical Guide</span></div>
+    </div>
+
+    <div class="info-box teal">
+      <div class="info-box-icon">🎯</div>
+      <div class="info-box-body"><strong>Your workspace sends a signal</strong><p>A professional setup tells your brain "this is work time" and tells your colleagues "I'm serious about this." You don't need a big budget — you need intentional design.</p></div>
+    </div>
+
+    <div class="tabs-wrap">
+      <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-essentials')">⚡ Essentials</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-pro')">💼 Pro Setup</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-budget')">💰 Budget Tips</button>
+      </div>
+      <div class="tab-panel active" id="tab-essentials">
+        <ul class="checklist">
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Dedicated workspace (not your bed or dining table)<span class="check-sub">Even a corner with a desk counts</span></div></li>
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Stable internet — minimum 25 Mbps upload<span class="check-sub">Non-negotiable for video calls</span></div></li>
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">External webcam or good laptop camera<span class="check-sub">720p minimum; 1080p preferred</span></div></li>
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Headset or earphones with mic<span class="check-sub">Built-in laptop mics echo — avoid them</span></div></li>
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Good lighting (natural or ring light)<span class="check-sub">Light from in front of you, not behind</span></div></li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="tab-pro">
+        <ul class="checklist">
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Ergonomic chair + adjustable desk<span class="check-sub">Back health = career longevity</span></div></li>
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">External monitor (27"+ recommended)<span class="check-sub">Dual screens double your workspace</span></div></li>
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">USB-C hub / docking station<span class="check-sub">One cable = instant office setup</span></div></li>
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Noise-canceling headphones<span class="check-sub">Worth every rupiah/dollar</span></div></li>
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">UPS (Uninterruptible Power Supply)<span class="check-sub">Especially important in regions with power fluctuations</span></div></li>
+          <li onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-text">Backup internet (mobile hotspot)<span class="check-sub">Never cancel a client call due to ISP issues</span></div></li>
+        </ul>
+      </div>
+      <div class="tab-panel" id="tab-budget">
+        <div class="prose">
+          <p><strong>Start with $0 improvements:</strong> Rearrange your current room. Stack books to raise your monitor. Use natural window light. These cost nothing and improve your setup dramatically.</p>
+          <p><strong>Best bang-for-buck upgrades:</strong> USB webcam (~$30-60), desk lamp with daylight bulb (~$15), a USB headset (~$25). Total: under $100 for a professional call setup.</p>
+          <p><strong>Pro tip for tropical regions (like Indonesia):</strong> Invest in a small fan pointed at your laptop — heat throttling silently kills CPU performance. Also, keep your router in a ventilated spot.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box amber">
+      <div class="info-box-icon">⚠️</div>
+      <div class="info-box-body"><strong>Background Matters More Than You Think</strong><p>Survey your video background right now. Bookshelves, plants, and neutral walls signal competence. Unmade beds and cluttered rooms lose client trust before you say a word.</p></div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m1l2')">← Back</button>
+      <button class="btn btn-primary" onclick="goScreen('m2l2')">Next Lesson →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 2 LESSON 2 ══════════════════════════ -->
+  <div id="screen-m2l2" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">🛠️ Module 2 · Lesson 2</div>
+      <h1 class="lesson-title">The Essential Remote Tools Stack</h1>
+      <div class="lesson-meta"><span>⏱ 15 min</span><span>📖 Interactive Selection</span></div>
+    </div>
+
+    <div class="prose">
+      <p>Remote professionals live inside their tools. Knowing which tools to use — and how to use them well — is a core competency, not optional knowledge.</p>
+    </div>
+
+    <p style="font-size:14px;font-weight:600;color:var(--text-dark);margin-bottom:12px">👇 Click the tools you're already familiar with:</p>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">💬</div><div class="tc-name">Slack</div><div class="tc-cat">Team Chat</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">📹</div><div class="tc-name">Zoom</div><div class="tc-cat">Video Calls</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">📋</div><div class="tc-name">Notion</div><div class="tc-cat">Docs & Wiki</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">✅</div><div class="tc-name">Asana</div><div class="tc-cat">Project Mgmt</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">🗂️</div><div class="tc-name">Trello</div><div class="tc-cat">Kanban Board</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">☁️</div><div class="tc-name">Google Drive</div><div class="tc-cat">File Storage</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">📅</div><div class="tc-name">Calendly</div><div class="tc-cat">Scheduling</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">🎥</div><div class="tc-name">Loom</div><div class="tc-cat">Video Messages</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">⏱</div><div class="tc-name">Toggl</div><div class="tc-cat">Time Tracking</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">🔐</div><div class="tc-name">1Password</div><div class="tc-cat">Password Mgr</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">🤖</div><div class="tc-name">ChatGPT / Claude</div><div class="tc-cat">AI Assistant</div></div>
+      <div class="tool-card" onclick="this.classList.toggle('selected')"><div class="tc-icon">📊</div><div class="tc-name">Figma</div><div class="tc-cat">Design Collab</div></div>
+    </div>
+
+    <div class="info-box green">
+      <div class="info-box-icon">🚀</div>
+      <div class="info-box-body"><strong>Remote Pro Tip: Master Loom</strong><p>Loom (screen + face recording) is arguably the most underused remote tool. Replace half your meetings with a 3-minute Loom video. It's faster, clearer, and lets the receiver watch on their time.</p></div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m2l1')">← Back</button>
+      <button class="btn btn-primary" onclick="goScreen('m3l1')">Module 3 →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 3 LESSON 1 ══════════════════════════ -->
+  <div id="screen-m3l1" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">⏰ Module 3 · Lesson 1</div>
+      <h1 class="lesson-title">Structuring Your Remote Day</h1>
+      <div class="lesson-meta"><span>⏱ 14 min</span><span>📖 Framework + Planning</span></div>
+    </div>
+
+    <div class="prose">
+      <p>Without a physical workplace, your day is unstructured by default. The most productive remote workers don't just "figure it out" — they deliberately design their day using proven frameworks.</p>
+    </div>
+
+    <div class="section-header" style="margin-top:28px">
+      <div class="section-label">The Remote Workday Blueprint</div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot" style="background:var(--slate-blue)">1</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-week">Morning · 8:00–8:30</div>
+          <div class="tl-title">🌅 Startup Ritual</div>
+          <div class="tl-body">Same routine every day. Review calendar, write your 3 priorities, open your task manager. Signal to your brain: work mode ON. Do NOT check email first.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot" style="background:var(--teal)">2</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-week">Deep Work · 8:30–11:30</div>
+          <div class="tl-title">🔥 Deep Work Block</div>
+          <div class="tl-body">Your peak cognitive hours. Tackle your hardest, most important task. Notifications off. No meetings. This is where your best work happens — protect it fiercely.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot" style="background:var(--amber)">3</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-week">Midday · 11:30–13:00</div>
+          <div class="tl-title">📬 Comms & Collaboration</div>
+          <div class="tl-body">Reply to messages, attend meetings, collaborate. Batch all reactive work here. Answering emails at 8am is the #1 remote work productivity mistake.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot" style="background:var(--rose)">4</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-week">Afternoon · 13:00–16:30</div>
+          <div class="tl-title">🛠️ Execution Block</div>
+          <div class="tl-body">Focused work on secondary priorities. Slightly lower intensity than morning. Good for reviews, edits, planning, and learning.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot" style="background:var(--green)">5</div></div>
+        <div class="tl-content">
+          <div class="tl-week">End of Day · 16:30–17:00</div>
+          <div class="tl-title">🏁 Shutdown Ritual</div>
+          <div class="tl-body">Write tomorrow's 3 priorities. Send your team update. Close all work apps. Say out loud: "Shutdown complete." The ritual matters — it closes the mental loop.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box blue">
+      <div class="info-box-icon">📌</div>
+      <div class="info-box-body"><strong>The "No-Meeting Morning" Rule</strong><p>Block your calendar from 8am–12pm for deep work. Politely decline morning meetings. Most successful remote professionals swear by this single rule as the most impactful change they made.</p></div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m2l2')">← Back</button>
+      <button class="btn btn-primary" onclick="goScreen('m3l2')">Next Lesson →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 3 LESSON 2 ══════════════════════════ -->
+  <div id="screen-m3l2" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">📊 Module 3 · Lesson 2</div>
+      <h1 class="lesson-title">Managing Output, Not Hours</h1>
+      <div class="lesson-meta"><span>⏱ 12 min</span><span>📖 Framework</span></div>
+    </div>
+
+    <div class="prose">
+      <p>The most liberating — and terrifying — truth about remote work: <strong>no one cares how many hours you work.</strong> They care what you produced.</p>
+      <p>This is the biggest mindset unlock. Once you internalize it, remote work becomes a superpower. Here's how to shift from time-tracking to output-tracking.</p>
+      <h3>The Output Clarity Framework</h3>
+    </div>
+
+    <div class="tabs-wrap">
+      <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-daily')">📅 Daily</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-weekly')">📊 Weekly</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-monthly')">📈 Monthly</button>
+      </div>
+      <div class="tab-panel active" id="tab-daily">
+        <div class="prose">
+          <p><strong>Daily Output Ritual (5 minutes):</strong></p>
+          <p><em>Morning:</em> Write 3 things that, if done, would make today a success. Not tasks — <em>outcomes</em>. "Send proposal draft" not "work on proposal."</p>
+          <p><em>Evening:</em> Write 1–3 sentences in a team thread: "Today I completed X, which moves Y forward. Tomorrow I'm tackling Z." This is your remote visibility engine.</p>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-weekly">
+        <div class="prose">
+          <p><strong>Weekly Review (30 minutes, Fridays):</strong></p>
+          <p>Answer these 4 questions: What did I complete? What didn't get done and why? What's my most important work next week? What one thing, if done, would make next week a 10/10?</p>
+          <p>Share this with your team or manager. Remote careers are built on a trail of evidence — your weekly reviews create that trail.</p>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-monthly">
+        <div class="prose">
+          <p><strong>Monthly Impact Report (1 hour, last day of month):</strong></p>
+          <p>Compile your wins. Quantify where possible: "Reduced response time by 40%", "Closed 3 new clients", "Published 8 articles." This becomes your performance review ammo and your LinkedIn fuel.</p>
+          <p>Remote professionals who track their output monthly earn significantly more at review time — because they walk in with receipts.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m3l1')">← Back</button>
+      <button class="btn btn-primary" onclick="goScreen('m4l1')">Module 4 →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 4 LESSON 1 ══════════════════════════ -->
+  <div id="screen-m4l1" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">💬 Module 4 · Lesson 1</div>
+      <h1 class="lesson-title">Async vs Sync Communication</h1>
+      <div class="lesson-meta"><span>⏱ 13 min</span><span>📖 Framework + Scenario</span></div>
+    </div>
+
+    <div class="info-box blue">
+      <div class="info-box-icon">🌍</div>
+      <div class="info-box-body"><strong>The Remote Communication Superpower</strong><p>The best remote teams default to async (not real-time) communication. This respects time zones, enables deep work, and creates a written record of decisions. Sync (live) communication is reserved for what truly needs it.</p></div>
+    </div>
+
+    <div class="tabs-wrap">
+      <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-async')">🔄 Async First</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-sync')">🔴 When to Go Sync</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-writing')">✍️ Write Better</button>
+      </div>
+      <div class="tab-panel active" id="tab-async">
+        <div class="prose">
+          <p><strong>Async-first means:</strong> Before scheduling a meeting, ask "Could this be a Slack message? A Loom video? A shared doc?"</p>
+          <p>Great async communication is <em>complete</em> — it gives context, states what's needed, and includes a proposed deadline. Never send: "Hey, do you have a minute?" Send: "Hey, I need your sign-off on X by Thursday. Here's the doc [link]. No reply needed if you approve."</p>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-sync">
+        <div class="prose">
+          <p><strong>Use real-time (video/voice) when:</strong></p>
+          <ul>
+            <li>The conversation involves high emotion or conflict</li>
+            <li>You're brainstorming and need rapid back-and-forth</li>
+            <li>Onboarding or relationship-building</li>
+            <li>Breaking bad news or sensitive feedback</li>
+          </ul>
+          <p>For everything else? Write it down.</p>
+        </div>
+      </div>
+      <div class="tab-panel" id="tab-writing">
+        <div class="prose">
+          <p><strong>The Remote Writing Formula:</strong> Context → Request → Deadline → Optional Next Step</p>
+          <p>Example: <em>"I'm finalizing the Q3 report [context]. I need you to review Section 3 [request] by Wednesday EOD [deadline]. If you don't have bandwidth, let me know and I'll reassign [optional]."</em></p>
+          <p>Clear writing = fewer meetings = more productive team.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenario-box">
+      <div class="scenario-header">
+        <h3>🎭 Communication Scenario</h3>
+        <p>Your colleague sends: "Can we jump on a call? I have a question about the report." What's the best response?</p>
+      </div>
+      <div class="scenario-body">
+        <div class="scenario-choices">
+          <button class="sc-choice" onclick="pickScenario(this,'sc2','bad','⚠️ You're both free right now — but this sets a norm that any question = a call. This burns deep work time.')">Sure! Let's hop on now.</button>
+          <button class="sc-choice" onclick="pickScenario(this,'sc2','good','✅ Perfect async redirect! You get context first, which may resolve the question entirely — and if not, the call is focused and shorter.')">What's the question? Drop it here and I'll reply by noon — or we can schedule 15 min Thursday if it's complex.</button>
+          <button class="sc-choice" onclick="pickScenario(this,'sc2','bad','⚠️ This is dismissive and doesn\'t help. Async-first means offering alternatives, not refusing contact.')">I prefer not to do calls, please just send me a message.</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m3l2')">← Back</button>
+      <button class="btn btn-primary" onclick="goScreen('m4l2')">Next Lesson →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 4 LESSON 2 ══════════════════════════ -->
+  <div id="screen-m4l2" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">🤝 Module 4 · Lesson 2</div>
+      <h1 class="lesson-title">Building Real Remote Relationships</h1>
+      <div class="lesson-meta"><span>⏱ 11 min</span><span>📖 Strategies</span></div>
+    </div>
+
+    <div class="prose">
+      <p>The #1 myth: remote work means you don't need to be likeable or socially skilled. The opposite is true. Remote relationships require <em>more</em> intentional effort — and they pay off <em>more</em> because they're built on genuine communication, not proximity.</p>
+      <h3>The Remote Relationship Stack</h3>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>☕ Virtual Coffee (1-on-1s)</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p>Schedule 20-minute non-work coffee chats with teammates monthly. Ask: "What are you working on that excites you right now?" — not work status. This builds the trust that turns colleagues into advocates.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>🙋 Proactive Presence in Channels</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p>Don't just lurk. React to messages. Celebrate teammates' wins publicly. Share an interesting article in a #general channel. Presence in async spaces = visibility in remote work. Aim for at least 3 non-work interactions per week.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>🎥 Show Your Face</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p>Turn your camera on in meetings — at least occasionally. Humans build trust through faces. You don't need to be on camera all day, but strategic face-time in team meetings dramatically improves your perceived reliability.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>🌍 Build a Remote Network Outside Your Company</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p>Join remote communities: Remote OK Slack groups, LinkedIn remote work communities, IndieHackers, Twitter/X remote circles. Your next opportunity is more likely to come from your extended network than a job board.</p></div>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m4l1')">← Back</button>
+      <button class="btn btn-primary" onclick="goScreen('m5l1')">Module 5 →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 5 LESSON 1 ══════════════════════════ -->
+  <div id="screen-m5l1" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">💼 Module 5 · Lesson 1</div>
+      <h1 class="lesson-title">Finding Remote Opportunities</h1>
+      <div class="lesson-meta"><span>⏱ 16 min</span><span>📖 Action Guide</span></div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-n">26%</div><div class="stat-l">of the global workforce will be fully remote by 2027</div></div>
+      <div class="stat-card"><div class="stat-n">300K+</div><div class="stat-l">remote jobs posted monthly on major platforms</div></div>
+      <div class="stat-card"><div class="stat-n">15%</div><div class="stat-l">premium salary on average for specialized remote roles</div></div>
+    </div>
+
+    <div class="prose">
+      <h3>Where to Find Remote Jobs</h3>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>🌐 Dedicated Remote Job Boards</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p><strong>Top platforms:</strong> We Work Remotely (weworkremotely.com), Remote.co, FlexJobs, Remote OK, Himalayas.app. These filter for fully remote roles only — better signal-to-noise than general job boards.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>💼 LinkedIn Remote Filter</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p>Use LinkedIn's "Remote" filter on job searches. More importantly: optimize your profile headline to include "Remote" or "Open to Remote Opportunities." Recruiters search by location flexibility — make yourself findable.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>🤝 Freelance Platforms (to get started)</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p>Upwork, Toptal, Fiverr, and Contra are excellent for building a remote portfolio and income while job searching. Even 2-3 remote freelance projects on your CV dramatically improves your full-time remote candidacy.</p></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)"><span>📣 Inbound Strategy (Advanced)</span><span class="acc-arrow">▼</span></div>
+        <div class="acc-body"><p>Write about your expertise on LinkedIn. Post your work on Twitter/X. Contribute to open-source or public communities. The best remote opportunities come inbound — to people with a digital trail of expertise. Start building yours today.</p></div>
+      </div>
+    </div>
+
+    <div class="info-box teal">
+      <div class="info-box-icon">🎯</div>
+      <div class="info-box-body"><strong>The Remote Resume Checklist</strong><p>Your resume must explicitly mention remote experience or readiness. Include: tools you use (Slack, Notion, Zoom), timezone flexibility, any previous remote or distributed team experience, and proof of self-management (projects completed independently).</p></div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m4l2')">← Back</button>
+      <button class="btn btn-primary" onclick="goScreen('m5l2')">Next Lesson →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODULE 5 LESSON 2 ══════════════════════════ -->
+  <div id="screen-m5l2" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">💰 Module 5 · Lesson 2</div>
+      <h1 class="lesson-title">Negotiating & Growing Remotely</h1>
+      <div class="lesson-meta"><span>⏱ 14 min</span><span>📖 Career Strategy</span></div>
+    </div>
+
+    <div class="info-box green">
+      <div class="info-box-icon">💡</div>
+      <div class="info-box-body"><strong>Remote Work = Global Salary Access</strong><p>Working remotely for an international company while living in Southeast Asia, Eastern Europe, or Latin America is one of the highest-leverage career moves available today. Geographic arbitrage is real — and legal.</p></div>
+    </div>
+
+    <div class="prose">
+      <h3>Salary Negotiation for Remote Roles</h3>
+      <p>Remote salaries are negotiated differently. Here's what matters:</p>
+    </div>
+
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="fi">🔍</div><div class="ft">Research the Market</div><div class="fh">Tap to flip</div></div>
+          <div class="flip-back"><div class="fb">Use Levels.fyi, Glassdoor, and LinkedIn Salary. Know the range before you talk numbers. Never give a number first.</div></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="fi">🌍</div><div class="ft">Location Adjustment</div><div class="fh">Tap to flip</div></div>
+          <div class="flip-back"><div class="fb">Some companies pay globally, some adjust by location. Know which policy applies. Aim for global rates where possible.</div></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="fi">📦</div><div class="ft">Total Comp Thinking</div><div class="fh">Tap to flip</div></div>
+          <div class="flip-back"><div class="fb">Negotiate beyond salary: home office stipend, equipment, coworking allowance, learning budget, async flexibility, equity.</div></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front"><div class="fi">📈</div><div class="ft">Growth Path</div><div class="fh">Tap to flip</div></div>
+          <div class="flip-back"><div class="fb">Ask about promotion criteria upfront. Remote advancement requires documented performance. Know exactly what "promoted" looks like before you join.</div></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:-8px">👆 Tap each card</p>
+
+    <div class="prose" style="margin-top:24px">
+      <h3>Your 90-Day Remote Launch Plan</h3>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot" style="background:var(--slate-blue)">1</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-week">Days 1–30 · Foundation</div>
+          <div class="tl-title">Set Up Systems</div>
+          <div class="tl-body">Build your home office, master your tools stack, establish your daily routine. Apply to 5 remote roles per week. Start building your online presence.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot" style="background:var(--teal)">2</div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-week">Days 31–60 · Traction</div>
+          <div class="tl-title">Get First Remote Work</div>
+          <div class="tl-body">Land a freelance project or remote contract. Start documenting wins. Get 3 LinkedIn recommendations. Refine your async communication style.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot" style="background:var(--green)">3</div></div>
+        <div class="tl-content">
+          <div class="tl-week">Days 61–90 · Acceleration</div>
+          <div class="tl-title">Negotiate & Scale</div>
+          <div class="tl-body">With proof in hand, negotiate better rates. Target premium remote employers. Your remote career is now a fact, not a goal.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m5l1')">← Back</button>
+      <button class="btn btn-primary" onclick="goScreen('quiz')">Take Final Quiz →</button>
+    </div>
+  </div>
+
+  <!-- ══ QUIZ ═══════════════════════════════════════ -->
+  <div id="screen-quiz" class="screen">
+    <div class="lesson-header">
+      <div class="lesson-tag">✅ Final Assessment</div>
+      <h1 class="lesson-title">Test Your Remote Readiness</h1>
+      <div class="lesson-meta"><span>⏱ ~10 min</span><span>🎯 10 Questions</span><span>🏆 Pass = 70%</span></div>
+    </div>
+
+    <div id="quiz-container">
+      <!-- Q1 -->
+      <div class="quiz-wrap" id="q1">
+        <div class="quiz-q">1. What is the primary measure of success in remote work?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answerQ(this,'q1','wrong')"><div class="q-radio"></div> Hours spent logged in</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q1','wrong')"><div class="q-radio"></div> Number of messages sent per day</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q1','correct')"><div class="q-radio"></div> Results and value delivered</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q1','wrong')"><div class="q-radio"></div> Time on video calls</div>
+        </div>
+        <div class="quiz-feedback ok" id="q1-ok">✅ Correct! Remote work is fundamentally output-based. Hours are a proxy; results are what actually matter.</div>
+        <div class="quiz-feedback bad" id="q1-bad">❌ Not quite. Remote work measures value delivered, not time or activity. Review Module 3, Lesson 2.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Q2 -->
+      <div class="quiz-wrap" id="q2">
+        <div class="quiz-q">2. Which communication type should be the default in remote teams?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answerQ(this,'q2','wrong')"><div class="q-radio"></div> Synchronous (live calls and meetings)</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q2','correct')"><div class="q-radio"></div> Asynchronous (written messages, Loom, docs)</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q2','wrong')"><div class="q-radio"></div> Email only</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q2','wrong')"><div class="q-radio"></div> Phone calls</div>
+        </div>
+        <div class="quiz-feedback ok" id="q2-ok">✅ Correct! Async-first communication respects time zones, enables deep work, and creates documentation.</div>
+        <div class="quiz-feedback bad" id="q2-bad">❌ Not quite. Async-first is the remote professional standard. Review Module 4, Lesson 1.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Q3 -->
+      <div class="quiz-wrap" id="q3">
+        <div class="quiz-q">3. When setting up a remote workspace, what is the single most important non-negotiable?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answerQ(this,'q3','wrong')"><div class="q-radio"></div> A standing desk</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q3','correct')"><div class="q-radio"></div> Stable internet connection</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q3','wrong')"><div class="q-radio"></div> A 4K monitor</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q3','wrong')"><div class="q-radio"></div> Smart home integration</div>
+        </div>
+        <div class="quiz-feedback ok" id="q3-ok">✅ Correct! Without reliable internet, all other equipment is useless. Always invest in connectivity first.</div>
+        <div class="quiz-feedback bad" id="q3-bad">❌ Stable internet is the true non-negotiable. Review Module 2, Lesson 1.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Q4 -->
+      <div class="quiz-wrap" id="q4">
+        <div class="quiz-q">4. What is the recommended approach for "deep work" in a remote schedule?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answerQ(this,'q4','wrong')"><div class="q-radio"></div> Spread focused work evenly throughout the day</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q4','wrong')"><div class="q-radio"></div> Alternate deep work with meetings every hour</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q4','correct')"><div class="q-radio"></div> Block peak morning hours for focused work with notifications off</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q4','wrong')"><div class="q-radio"></div> Check email first, then do deep work</div>
+        </div>
+        <div class="quiz-feedback ok" id="q4-ok">✅ Correct! Protecting your peak cognitive hours (typically morning) for deep work is the #1 remote productivity strategy.</div>
+        <div class="quiz-feedback bad" id="q4-bad">❌ Protect your peak morning hours. Review Module 3, Lesson 1.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Q5 -->
+      <div class="quiz-wrap" id="q5">
+        <div class="quiz-q">5. How should a remote professional maintain visibility with their team?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="answerQ(this,'q5','wrong')"><div class="q-radio"></div> Always leave their camera on during work hours</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q5','wrong')"><div class="q-radio"></div> Send frequent "I'm working" status messages</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q5','correct')"><div class="q-radio"></div> Document work, share wins, send daily/weekly updates</div>
+          <div class="quiz-opt" onclick="answerQ(this,'q5','wrong')"><div class="q-radio"></div> Attend every available meeting</div>
+        </div>
+        <div class="quiz-feedback ok" id="q5-ok">✅ Correct! Visibility in remote work is built through written documentation and proactive communication — not surveillance.</div>
+        <div class="quiz-feedback bad" id="q5-bad">❌ Documentation and shared updates are the remote visibility engine. Review Module 3, Lesson 2.</div>
+      </div>
+
+      <div style="text-align:center;margin-top:32px">
+        <button class="btn btn-primary btn-lg" id="submit-quiz" onclick="submitQuiz()" style="display:none">See My Results →</button>
+      </div>
+
+      <div class="quiz-score" id="quiz-score">
+        <div class="qs-num" id="score-display">0/5</div>
+        <div class="qs-label" id="score-label">Calculating...</div>
+        <div style="margin-top:20px">
+          <button class="btn btn-primary btn-lg" onclick="goScreen('complete')">🏆 Claim My Certificate</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <button class="btn btn-ghost" onclick="goScreen('m5l2')">← Back</button>
+    </div>
+  </div>
+
+  <!-- ══ COMPLETION ══════════════════════════════════ -->
+  <div id="screen-complete" class="screen completion-screen">
+    <div class="trophy">🏆</div>
+    <h1 class="completion-title">You're Remote Ready!</h1>
+    <p class="completion-subtitle">You've completed all 6 modules and demonstrated the knowledge and mindset to thrive as a remote professional. Your certificate awaits.</p>
+
+    <div class="cert-card">
+      <div class="cert-label">Certificate of Completion</div>
+      <div class="cert-title">Remote Ready: Career Shift to Remote Work</div>
+      <div class="cert-sub">Professional Development Course · 2025 Edition</div>
+      <div class="cert-line"></div>
+      <div style="font-size:12px;opacity:.6;margin-bottom:6px">Awarded to</div>
+      <div class="cert-name" id="cert-name-display">Remote Professional</div>
+      <div class="cert-date" id="cert-date"></div>
+      <div style="display:flex;gap:16px;margin-top:20px;font-size:12px;opacity:.6">
+        <span>✓ 6 Modules</span><span>✓ 12 Lessons</span><span>✓ Assessment Passed</span>
+      </div>
+    </div>
+
+    <div style="margin-bottom:24px">
+      <label style="display:block;font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:8px;text-align:left;max-width:300px;margin-left:auto;margin-right:auto">Personalize your certificate:</label>
+      <input type="text" id="cert-name-input" placeholder="Enter your full name" oninput="updateCertName(this.value)"
+        style="width:100%;max-width:300px;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:inherit;font-size:15px;text-align:center;outline:none;transition:border .2s"
+        onfocus="this.style.borderColor='var(--slate-blue)'" onblur="this.style.borderColor='var(--border)'">
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary btn-lg" onclick="printCert()">🖨️ Print Certificate</button>
+      <button class="btn btn-ghost btn-lg" onclick="goScreen('home')">🔄 Review Course</button>
+    </div>
+
+    <div class="stats-row" style="margin-top:40px;text-align:left">
+      <div class="stat-card"><div class="stat-n">6</div><div class="stat-l">Modules Completed</div></div>
+      <div class="stat-card"><div class="stat-n">12</div><div class="stat-l">Lessons Finished</div></div>
+      <div class="stat-card" style="background:var(--green-light);border-color:#6ee7b7"><div class="stat-n" style="color:var(--green)">✓</div><div class="stat-l">Certificate Earned</div></div>
+    </div>
+
+    <div class="info-box blue" style="margin-top:32px;text-align:left">
+      <div class="info-box-icon">🚀</div>
+      <div class="info-box-body"><strong>Your Next Steps</strong><p>1. Update your LinkedIn headline to include "Remote" · 2. Apply the 90-Day Remote Launch Plan from Module 5 · 3. Share this certificate on LinkedIn · 4. Join a remote professional community this week. Your remote career starts now.</p></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+  // ── SCREEN NAVIGATION ──────────────────────────────
+  const screenOrder = ['home','m1l1','m1l2','m2l1','m2l2','m3l1','m3l2','m4l1','m4l2','m5l1','m5l2','quiz','complete'];
+  let currentScreen = 'home';
+  let completedScreens = new Set();
+
+  const breadcrumbs = {
+    home: 'Course Overview',
+    m1l1: 'Module 1 · The Remote Mindset Shift',
+    m1l2: 'Module 1 · Common Barriers',
+    m2l1: 'Module 2 · Setting Up Your Workspace',
+    m2l2: 'Module 2 · Essential Tools Stack',
+    m3l1: 'Module 3 · Structuring Your Day',
+    m3l2: 'Module 3 · Managing Output',
+    m4l1: 'Module 4 · Async vs Sync',
+    m4l2: 'Module 4 · Remote Relationships',
+    m5l1: 'Module 5 · Finding Remote Work',
+    m5l2: 'Module 5 · Negotiating & Growing',
+    quiz: 'Final Assessment',
+    complete: 'Certificate'
+  };
+
+  function goScreen(id) {
+    document.getElementById('screen-' + currentScreen).classList.remove('active');
+    completedScreens.add(currentScreen);
+    currentScreen = id;
+    const el = document.getElementById('screen-' + id);
+    el.classList.add('active');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo(0, 0);
+
+    // Update nav
+    document.querySelectorAll('.nav-item').forEach(n => {
+      n.classList.remove('active');
+      if (n.dataset.screen && completedScreens.has(n.dataset.screen)) n.classList.add('completed');
+    });
+    const activeNav = document.querySelector(`[data-screen="${id}"]`);
+    if (activeNav) activeNav.classList.add('active');
+
+    // Update breadcrumb
+    document.getElementById('breadcrumb').innerHTML = '<strong>' + (breadcrumbs[id] || id) + '</strong>';
+
+    // Update progress
+    const idx = screenOrder.indexOf(id);
+    const pct = Math.round(((completedScreens.size) / (screenOrder.length - 1)) * 100);
+    const displayPct = Math.min(pct, 100);
+    document.getElementById('progress-fill').style.width = displayPct + '%';
+    document.getElementById('progress-pct').textContent = displayPct + '%';
+
+    closeSidebar();
+  }
+
+  function nextScreen() {
+    const idx = screenOrder.indexOf(currentScreen);
+    if (idx < screenOrder.length - 1) goScreen(screenOrder[idx + 1]);
+  }
+
+  function prevScreen() {
+    const idx = screenOrder.indexOf(currentScreen);
+    if (idx > 0) goScreen(screenOrder[idx - 1]);
+  }
+
+  // ── SIDEBAR ─────────────────────────────────────────
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('sidebar-overlay').classList.toggle('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebar-overlay').classList.remove('open');
+  }
+
+  // ── CHECKLIST ────────────────────────────────────────
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+  }
+
+  // ── TABS ─────────────────────────────────────────────
+  function switchTab(btn, panelId) {
+    const wrap = btn.closest('.tabs-wrap');
+    wrap.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    wrap.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  // ── ACCORDION ────────────────────────────────────────
+  function toggleAcc(header) {
+    const item = header.closest('.acc-item');
+    item.classList.toggle('open');
+  }
+
+  // ── SCENARIO ────────────────────────────────────────
+  function pickScenario(btn, id, verdict, message) {
+    const container = btn.closest('.scenario-body');
+    container.querySelectorAll('.sc-choice').forEach(c => { c.disabled = true; c.classList.remove('chosen'); });
+    btn.classList.add('chosen', verdict);
+
+    // Add feedback message
+    const feedback = document.createElement('div');
+    feedback.style.cssText = 'margin-top:14px;padding:14px;border-radius:8px;font-size:14px;animation:fadeUp .3s ease;';
+    feedback.style.background = verdict === 'good' ? 'var(--green-light)' : 'var(--rose-light)';
+    feedback.style.color = verdict === 'good' ? '#065f46' : '#9f1239';
+    feedback.style.border = '1px solid ' + (verdict === 'good' ? '#6ee7b7' : '#fda4af');
+    feedback.textContent = message;
+    container.appendChild(feedback);
+  }
+
+  // ── QUIZ ─────────────────────────────────────────────
+  let answeredQuestions = 0;
+  let correctAnswers = 0;
+  const totalQuestions = 5;
+
+  function answerQ(optEl, qId, result) {
+    const wrap = optEl.closest('.quiz-wrap');
+    if (wrap.dataset.answered) return;
+    wrap.dataset.answered = '1';
+    answeredQuestions++;
+
+    wrap.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('answered'));
+    if (result === 'correct') {
+      optEl.classList.add('correct');
+      optEl.querySelector('.q-radio').innerHTML = '✓';
+      document.getElementById(qId + '-ok').classList.add('show');
+      correctAnswers++;
+    } else {
+      optEl.classList.add('wrong');
+      optEl.querySelector('.q-radio').innerHTML = '✗';
+      document.getElementById(qId + '-bad').classList.add('show');
+      // Highlight correct
+      wrap.querySelectorAll('.quiz-opt').forEach(o => {
+        if (o.onclick && o.getAttribute('onclick').includes("'correct'")) o.classList.add('correct');
+      });
+    }
+
+    if (answeredQuestions === totalQuestions) {
+      document.getElementById('submit-quiz').style.display = 'inline-flex';
+    }
+  }
+
+  function submitQuiz() {
+    document.getElementById('submit-quiz').style.display = 'none';
+    const score = document.getElementById('quiz-score');
+    score.classList.add('show');
+    document.getElementById('score-display').textContent = correctAnswers + '/' + totalQuestions;
+    const pct = Math.round((correctAnswers / totalQuestions) * 100);
+    const passed = pct >= 70;
+    document.getElementById('score-label').innerHTML = passed
+      ? `<span style="color:var(--green);font-weight:700">${pct}% — Passed! 🎉</span><br><span style="font-size:14px;color:var(--text-muted)">You're Remote Ready. Claim your certificate below.</span>`
+      : `<span style="color:var(--rose);font-weight:700">${pct}% — Almost there</span><br><span style="font-size:14px;color:var(--text-muted)">Review the course and try again. You need 70% to pass.</span>`;
+  }
+
+  // ── CERTIFICATE ──────────────────────────────────────
+  function updateCertName(val) {
+    document.getElementById('cert-name-display').textContent = val || 'Remote Professional';
+  }
+
+  function printCert() {
+    window.print();
+  }
+
+  // Set cert date on load
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const now = new Date();
+  document.getElementById('cert-date').textContent = months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+</script>
+</body>
+</html>
